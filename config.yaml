@@ -1,0 +1,39 @@
+# kucing-osrs configuration
+# All settings can be overridden via environment variables.
+
+database:
+  url: "${DATABASE_URL}"  # e.g. postgres://luke@localhost/kucing-osrs
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 300  # seconds
+
+app:
+  host: "0.0.0.0"
+  port: 8080
+  log_level: "info"  # debug, info, warn, error
+
+scrapers:
+  price_interval: 300      # seconds (5 minutes)
+  news_interval: 1800      # seconds (30 minutes)
+  ge_api_url: "https://prices.runescape.wiki/osrs/"
+
+# LLM provider — configurable
+# Supported: openai, anthropic, google, azure, ollama, openrouter, groq
+llm:
+  provider: "${LLM_PROVIDER:-openrouter}"
+  model: "${LLM_MODEL:-anthropic/claude-3.5-sonnet}"
+  api_key: "${LLM_API_KEY}"
+  base_url: "${LLM_BASE_URL:-https://openrouter.ai/api/v1}"  # used for ollama/openrouter proxies
+  # timeout per request in seconds
+  timeout: 30
+
+# News sources
+news:
+  rss_urls:
+    - "https://secure.runescape.com/m=news/rss"
+    - "https://www.reddit.com/r/2007scape/.rss"
+
+# Auth — for future use when multi-user is needed
+# auth:
+#   jwt_secret: "${JWT_SECRET}"
+#   session_max_age: 86400  # 24 hours in seconds
